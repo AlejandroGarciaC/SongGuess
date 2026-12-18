@@ -2,8 +2,7 @@
 export async function handler(event) {
   // La ruta solicitada, por ejemplo: /search?q=rock
   const path = event.path.replace('/.netlify/functions/deezer-proxy', '');
-  const url = `https://api.deezer.com${path}`;
-
+  const url = `/api/deezer/search?q=${encodeURIComponent(term)}&limit=${limit}&order=RANKING`;
   try {
     const res = await fetch(url);
     const data = await res.json();
